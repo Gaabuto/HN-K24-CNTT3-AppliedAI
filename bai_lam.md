@@ -31,3 +31,11 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot):Copilot, Cl
 ### Bạn xử lý thế nào khi mô hình trả sai định dạng, bịa dữ liệu, hoặc dịch vụ lỗi
 
 ### Một lần AI (trợ lý lập trình) gợi ý sai và bạn phát hiện ra
+
+jobApplicationsFiltersAndSortsAndRejectsUnknownStatus():
+java.lang.AssertionError: JSON path "$[0].candidateEmail"
+expected: <workflow-older@example.com>
+but was: <an.nguyen@example.com>
+at vn.rikkei.jobmatch.ApplicationWorkflowTest.jobApplicationsFiltersAndSortsAndRejectsUnknownStatus(ApplicationWorkflowTest.java:91)
+
+ai làm xong nhưng khi test thì báo lỗi
