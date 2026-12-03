@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import vn.rikkei.jobmatch.ai.AiUnavailableException;
+import vn.rikkei.jobmatch.ai.AiBadOutputException;
 
 /** Xử lý lỗi tập trung: mọi lỗi trả về đúng định dạng ApiError. */
 @RestControllerAdvice
@@ -63,6 +65,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiError> handleBusiness(BusinessException ex, HttpServletRequest req) {
         return build(ex.getStatus(), ex.getCode(), ex.getMessage(), req, List.of());
+    }
+
+    @ExceptionHandler(AiUnavailableException.class)
+    public ResponseEntity<ApiError> handleAiUnavailable(AiUnavailableException ex, HttpServletRequest req) {
+        return build(HttpStatus.SERVICE_UNAVAILABLE, "AI_UNAVAILABLE", ex.getMessage(), req, List.of());
+    }
+
+    @ExceptionHandler(AiBadOutputException.class)
+    public ResponseEntity<ApiError> handleAiBadOutput(AiBadOutputException ex, HttpServletRequest req) {
+        return build(HttpStatus.BAD_GATEWAY, "AI_BAD_OUTPUT", ex.getMessage(), req, List.of());
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
